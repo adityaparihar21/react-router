@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  /* Impressive Color Palette from 2nd July */
+  --ink: #1B2E28;
+  --ink-soft: #24382F;
+  --forest: #35594A;
+  --forest-light: #4C7862;
+  --paper: #FAF6EC;
+  --paper-dim: #F1EBDA;
+  --line: #DCD2B4;
+  --ochre: #C0842C;
+  --rust: #AD4A32;
+  --muted: #6B7A70;
+  --text: #22302A;
+  
+  /* Mapping to layout */
+  --bg-color: var(--paper-dim);
+  --card-bg: var(--paper);
+  --card-border: var(--line);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --accent-color: var(--ochre);
+  --accent-hover: #D4933A;
+  --success: var(--forest);
+  --danger: var(--rust);
+  --warning: var(--ochre);
+  
+  --font-display: 'Fraunces', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--paper);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-brand span {
+  color: var(--accent-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: #A9BDB1;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--paper);
+}
+
+.nav-link.active {
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 4px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.page-description {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  max-width: 800px;
+  text-align: center;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+/* Grid System for Students */
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Student Card */
+.student-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+  position: relative;
+}
+
+.student-card:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 6px 10px 20px rgba(27, 46, 39, 0.12);
+  border-color: var(--forest-light);
+}
+
+.student-card::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--paper-dim);
+  border: 1.5px solid var(--line);
+  box-shadow: 15px 0 0 0 var(--paper-dim), 15px 0 0 1.5px var(--line);
+}
+
+.student-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0 0 0 45px; /* offset for the dots */
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.8rem;
+}
+
+.info-label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.info-value {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Student Details View */
+.student-details-container {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  padding: 4rem;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 8px 30px rgba(27, 46, 39, 0.08);
+}
+
+.student-details-header {
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  padding: 0.8rem 2rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--ink-soft);
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: var(--accent-color);
+  color: var(--ink);
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+/* NotFound Component */
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-size: 10rem;
+  color: var(--rust);
+  line-height: 1;
+}
